@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 520" width="440" height="520" role="img" aria-label="Profile photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f5f5"/>
+      <stop offset="1" stop-color="#e5e5e5"/>
+    </linearGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4d4d4"/>
+      <stop offset="1" stop-color="#a3a3a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="520" fill="url(#bg)"/>
+  <!-- subtle grid -->
+  <g stroke="#dcdcdc" stroke-width="1" opacity="0.6">
+    <path d="M0 130 H440 M0 260 H440 M0 390 H440 M110 0 V520 M220 0 V520 M330 0 V520"/>
+  </g>
+  <!-- silhouette -->
+  <g fill="url(#fig)">
+    <circle cx="220" cy="205" r="78"/>
+    <path d="M80 470 c0-90 63-150 140-150 s140 60 140 150 z"/>
+  </g>
+  <text x="220" y="500" text-anchor="middle" font-family="Geist, Inter, sans-serif" font-size="15" fill="#737373">Add assets/profile.jpg</text>
+</svg>
