@@ -6,26 +6,52 @@
   <meta name="description" content="Cyrel Jave Morales — Software Developer. Portfolio of projects, skills, experience, and certifications." />
   <title>Cyrel Jave Morales — Developer Portfolio</title>
 
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Social share (Open Graph + Twitter).
+       Update the base URL below if you use a custom domain or a different repo. -->
+  <link rel="canonical" href="https://ajjime.github.io/My_Portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cyrel Jave Morales — Developer Portfolio" />
+  <meta property="og:description" content="Software Developer & BSIT student building clean, practical web, mobile, and desktop applications." />
+  <meta property="og:url" content="https://ajjime.github.io/My_Portfolio/" />
+  <meta property="og:image" content="https://ajjime.github.io/My_Portfolio/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cyrel Jave Morales — Developer Portfolio" />
+  <meta name="twitter:description" content="Software Developer & BSIT student building clean, practical web, mobile, and desktop applications." />
+  <meta name="twitter:image" content="https://ajjime.github.io/My_Portfolio/assets/og-image.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Inter:wght@400..600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Intro: terminal boot sequence, then split-open curtain -->
+  <!-- Intro: AJJI signature reveal, then split-open curtain -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-panel intro-panel-top"></div>
     <div class="intro-panel intro-panel-bottom"></div>
-    <div class="term" role="presentation">
-      <div class="term-bar">
-        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-        <span class="term-title">cyrel@portfolio — zsh</span>
+    <div class="intro-stage" role="presentation">
+      <span class="intro-tag intro-tag--tl">Portfolio <span class="intro-yr">'26</span></span>
+      <div class="intro-name" aria-label="AJJI">
+        <span class="intro-mask"><span class="intro-ch" style="--i:0">A</span></span>
+        <span class="intro-mask"><span class="intro-ch" style="--i:1">J</span></span>
+        <span class="intro-mask"><span class="intro-ch" style="--i:2">J</span></span>
+        <span class="intro-mask"><span class="intro-ch" style="--i:3">I</span></span>
       </div>
-      <div class="term-body" id="termBody"></div>
+      <span class="intro-tag intro-tag--bl">Cyrel Jave Morales</span>
+      <span class="intro-count" aria-hidden="true"><span id="introPct">0</span><i>%</i></span>
+      <span class="intro-progress" aria-hidden="true"><i class="intro-line-fill"></i></span>
     </div>
     <span class="term-skip">tap anywhere to skip</span>
   </div>
@@ -106,6 +132,8 @@
           <div class="hero-socials fade-up" style="--d:300ms">
             <a href="https://github.com" target="_blank" rel="noopener" class="btn-icon" aria-label="GitHub" data-magnetic><span class="brand-ico" data-brand="github"></span></a>
             <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-icon" aria-label="LinkedIn" data-magnetic><span class="brand-ico" data-brand="linkedin"></span></a>
+            <a href="https://facebook.com/cyreljave.morales" target="_blank" rel="noopener" class="btn-icon" aria-label="Facebook" data-magnetic><span class="brand-ico" data-brand="facebook"></span></a>
+            <a href="https://instagram.com/cyreljavemorales" target="_blank" rel="noopener" class="btn-icon" aria-label="Instagram" data-magnetic><span class="brand-ico" data-brand="instagram"></span></a>
             <a href="mailto:cyreljave.morales@gmail.com" class="btn-icon" aria-label="Email" data-magnetic><i data-lucide="mail"></i></a>
           </div>
         </div>
@@ -115,8 +143,8 @@
           <div class="photo-card">
             <div class="photo-glow" aria-hidden="true"></div>
             <div class="photo-stack" id="photoStack">
-              <img class="photo-img is-active" src="assets/profile-1.png" alt="Portrait of Cyrel Jave Morales"
-                   width="440" height="520" onerror="this.onerror=null;this.src='assets/profile-placeholder-1.svg'" />
+              <img class="photo-img is-active" src="assets/profile-1.webp" alt="Portrait of Cyrel Jave Morales"
+                   width="900" height="1200" />
             </div>
             <div class="photo-dots" id="photoDots" aria-label="Choose photo"></div>
             <div class="photo-chip photo-chip-tl"><i data-lucide="code-xml"></i> Developer</div>
@@ -128,7 +156,7 @@
       <div class="hero-stats container fade-up" style="--d:360ms">
         <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Projects built</span></div>
         <div class="stat-divider"></div>
-        <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Technologies</span></div>
+        <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Technologies</span></div>
         <div class="stat-divider"></div>
         <div class="stat"><span class="stat-num">3rd</span><span class="stat-label">Year student</span></div>
       </div>
@@ -151,6 +179,7 @@
             </p>
             <div class="about-tags">
               <span class="tag"><i data-lucide="graduation-cap"></i> BS Information Technology</span>
+              <span class="tag"><i data-lucide="building-2"></i> Davao del Norte State College</span>
               <span class="tag"><i data-lucide="map-pin"></i> Philippines</span>
               <span class="tag"><i data-lucide="code"></i> Full-Stack Development</span>
             </div>
@@ -198,7 +227,6 @@
           <button class="chip is-active" data-filter="all">All</button>
           <button class="chip" data-filter="web">Web</button>
           <button class="chip" data-filter="app">App</button>
-          <button class="chip" data-filter="api">API</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid"><!-- injected by JS --></div>
@@ -250,6 +278,14 @@
               <span class="ci-ico"><span class="brand-ico" data-brand="linkedin"></span></span>
               <span><span class="ci-label">LinkedIn</span><span class="ci-val">linkedin.com/in/cyreljave</span></span>
             </a>
+            <a href="https://facebook.com/cyreljave.morales" target="_blank" rel="noopener" class="contact-item">
+              <span class="ci-ico"><span class="brand-ico" data-brand="facebook"></span></span>
+              <span><span class="ci-label">Facebook</span><span class="ci-val">Cyrel Jave Morales</span></span>
+            </a>
+            <a href="https://instagram.com/cyreljavemorales" target="_blank" rel="noopener" class="contact-item">
+              <span class="ci-ico"><span class="brand-ico" data-brand="instagram"></span></span>
+              <span><span class="ci-label">Instagram</span><span class="ci-val">Cyrel Jave Morales</span></span>
+            </a>
           </div>
 
           <form class="contact-form reveal" data-reveal id="contactForm" novalidate>
@@ -273,7 +309,10 @@
               <i data-lucide="send"></i>
             </button>
             <p class="form-success" id="formSuccess" hidden>
-              <i data-lucide="circle-check"></i> Thanks! This is a demo form — wire it to your backend or Formspree.
+              <i data-lucide="circle-check"></i> Thanks! Your message has been sent — I'll get back to you soon.
+            </p>
+            <p class="form-error" id="formError" hidden>
+              <i data-lucide="circle-alert"></i> Something went wrong. Please email me directly at cyreljave.morales@gmail.com.
             </p>
           </form>
         </div>
@@ -291,6 +330,8 @@
       <div class="footer-socials">
         <a href="https://github.com" target="_blank" rel="noopener" class="btn-icon" aria-label="GitHub"><span class="brand-ico" data-brand="github"></span></a>
         <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn-icon" aria-label="LinkedIn"><span class="brand-ico" data-brand="linkedin"></span></a>
+        <a href="https://facebook.com/cyreljave.morales" target="_blank" rel="noopener" class="btn-icon" aria-label="Facebook"><span class="brand-ico" data-brand="facebook"></span></a>
+        <a href="https://instagram.com/cyreljavemorales" target="_blank" rel="noopener" class="btn-icon" aria-label="Instagram"><span class="brand-ico" data-brand="instagram"></span></a>
         <a href="mailto:cyreljave.morales@gmail.com" class="btn-icon" aria-label="Email"><i data-lucide="mail"></i></a>
       </div>
     </div>
@@ -299,6 +340,6 @@
   <script defer src="libs/lucide.min.js"></script>
   <script defer src="libs/lenis.min.js"></script>
   <script defer src="libs/three.min.js"></script>
-  <script defer src="script.js?v=3"></script>
+  <script defer src="script.js?v=9"></script>
 </body>
 </html>

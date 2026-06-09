@@ -22,16 +22,16 @@ function initSmoothScroll() {
 
 // Scroll to an element (or 0 for top). The sticky-navbar gap is handled by
 // the CSS `scroll-padding-top` (80px), which Lenis and native scrolling both honor.
-function scrollToTarget(target, { offset = 0 } = {}) {
+function scrollToTarget(target, { offset = 0, immediate = false } = {}) {
   if (target === 0) {
-    if (lenis) lenis.scrollTo(0, { offset: 0, duration: 1 });
-    else window.scrollTo({ top: 0, behavior: REDUCE ? "auto" : "smooth" });
+    if (lenis) lenis.scrollTo(0, { offset: 0, duration: immediate ? 0 : 1, immediate });
+    else window.scrollTo({ top: 0, behavior: immediate || REDUCE ? "auto" : "smooth" });
     return;
   }
   const el = typeof target === "string" ? document.querySelector(target) : target;
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset, duration: 1.1 });
-  else el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
+  if (lenis) lenis.scrollTo(el, { offset, duration: immediate ? 0 : 1.1, immediate });
+  else el.scrollIntoView({ behavior: immediate || REDUCE ? "auto" : "smooth", block: "start" });
 }
 
 /* ---------- Brand icons (Lucide removed github/linkedin) ---------- */
@@ -40,6 +40,10 @@ const BRAND_SVG = {
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
   linkedin:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>',
+  facebook:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+  instagram:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>',
 };
 function injectBrandIcons(root = document) {
   root.querySelectorAll("[data-brand]").forEach((el) => {
@@ -58,21 +62,23 @@ const SKILL_GROUPS = [
     icon: "layout",
     items: [
       { name: "React",        logo: DI + "react/react-original.svg" },
-      { name: "Next.js",      logo: DI + "nextjs/nextjs-original.svg",        dark: true },
       { name: "TypeScript",   logo: DI + "typescript/typescript-original.svg" },
       { name: "JavaScript",   logo: DI + "javascript/javascript-original.svg" },
       { name: "Tailwind CSS", logo: DI + "tailwindcss/tailwindcss-original.svg" },
       { name: "HTML & CSS",   logo: DI + "html5/html5-original.svg" },
+      { name: "Flutter",      logo: DI + "flutter/flutter-original.svg" },
+      { name: "Dart",         logo: DI + "dart/dart-original.svg" },
     ],
   },
   {
     label: "Backend",
     icon: "server",
     items: [
-      { name: "Node.js", logo: DI + "nodejs/nodejs-original.svg" },
-      { name: "Express", logo: DI + "express/express-original.svg", dark: true },
-      { name: "Python",  logo: DI + "python/python-original.svg" },
-      { name: "PHP",     logo: DI + "php/php-original.svg" },
+      { name: "Node.js",  logo: DI + "nodejs/nodejs-original.svg" },
+      { name: "Python",   logo: DI + "python/python-original.svg" },
+      { name: "PHP",      logo: DI + "php/php-original.svg" },
+      { name: "Laravel",  logo: DI + "laravel/laravel-original.svg" },
+      { name: "Java",     logo: DI + "java/java-original.svg" },
     ],
   },
   {
@@ -80,7 +86,6 @@ const SKILL_GROUPS = [
     icon: "database",
     items: [
       { name: "PostgreSQL", logo: DI + "postgresql/postgresql-original.svg" },
-      { name: "MongoDB",    logo: DI + "mongodb/mongodb-original.svg" },
       { name: "MySQL",      logo: DI + "mysql/mysql-original.svg" },
       { name: "Firebase",   logo: DI + "firebase/firebase-plain.svg" },
     ],
@@ -89,48 +94,46 @@ const SKILL_GROUPS = [
     label: "Tools & Design",
     icon: "wrench",
     items: [
-      { name: "Git",     logo: DI + "git/git-original.svg" },
-      { name: "GitHub",  logo: DI + "github/github-original.svg",  dark: true },
-      { name: "Docker",  logo: DI + "docker/docker-original.svg" },
-      { name: "Figma",   logo: DI + "figma/figma-original.svg" },
-      { name: "VS Code", logo: DI + "vscode/vscode-original.svg" },
-      { name: "Vercel",  logo: SI  + "vercel",                      dark: true },
-    ],
-  },
-  {
-    label: "Motion & 3D",
-    icon: "box",
-    items: [
-      { name: "Three.js",       logo: DI + "threejs/threejs-original.svg", dark: true },
-      { name: "GSAP",           logo: SI + "greensock" },
-      { name: "Framer Motion",  logo: SI + "framer" },
-      { name: "Remotion",       icon: "clapperboard" },   // not on the icon CDNs → Lucide icon
-      { name: "Spline",         icon: "shapes" },
-      { name: "Blender",        logo: DI + "blender/blender-original.svg" },
+      { name: "Git",          logo: DI + "git/git-original.svg" },
+      { name: "GitHub",       logo: DI + "github/github-original.svg",  dark: true },
+      { name: "Figma",        logo: DI + "figma/figma-original.svg" },
+      { name: "VS Code",      logo: DI + "vscode/vscode-original.svg" },
+      { name: "XAMPP",        logo: SI  + "xampp" },
+      { name: "Google Colab", logo: SI  + "googlecolab" },
+      { name: "Canva",        logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2300C4CC'/%3E%3Ctext x='50' y='70' font-family='Arial Black,Arial' font-size='64' font-weight='900' text-anchor='middle' fill='white'%3EC%3C/text%3E%3C/svg%3E" },
     ],
   },
 ];
 
+/* PROJECTS — placeholder data for the 3D coverflow carousel.
+   Per project you can set:
+     image : path to a screenshot, e.g. "assets/projects/devboard.webp".
+             If the file is missing it gracefully falls back to the `icon`.
+     live  : URL to a live demo, or null to hide the "Live" link.
+     code  : URL to the GitHub repo, or null. When null (no public source),
+             the card shows a "Screenshots only" badge instead. */
 const PROJECTS = [
-  { title: "DevBoard", desc: "A real-time kanban board for student dev teams with drag-and-drop, presence, and activity feeds.", stack: ["React", "Node.js", "Socket.io"], cat: "web", icon: "columns-3" },
-  { title: "Weatherly", desc: "A minimalist weather app with geolocation, hourly forecasts, and smooth animated transitions.", stack: ["React Native", "Expo", "API"], cat: "app", icon: "cloud-sun" },
-  { title: "Notes API", desc: "A secure REST API with JWT auth, rate limiting, and full CRUD — documented with OpenAPI.", stack: ["Node.js", "Express", "PostgreSQL"], cat: "api", icon: "server-cog" },
-  { title: "Portfolio CMS", desc: "A headless content system with a markdown-driven editor that powers this very portfolio.", stack: ["Next.js", "Prisma", "Tailwind"], cat: "web", icon: "layout-template" },
-  { title: "StudyTracker", desc: "A habit & study tracker with streaks, charts, and reminders to keep momentum during finals.", stack: ["Flutter", "Firebase"], cat: "app", icon: "chart-line" },
-  { title: "ShortLink", desc: "A fast URL shortener API with click analytics, custom slugs, and Redis-backed caching.", stack: ["Go", "Redis", "Docker"], cat: "api", icon: "link" },
+  { title: "EnerSight",       desc: "Capstone project — a full-stack energy monitoring dashboard with GIS building mapping, OCR meter readings, analytics, and role-based access for admins and staff.", stack: ["React", "Vite", "FastAPI", "Tailwind"], cat: "web", icon: "zap",          image: "assets/projects/enersight.webp",   live: null, code: "#" },
+  { title: "PrintFlow",       desc: "A smart campus printing app where students upload documents, pay via GCash QR, and track their print order in real time. Built for DNSC students.",                stack: ["Flutter", "Firebase"],                 cat: "app", icon: "printer",      image: "assets/projects/printflow.webp",   live: null, code: "#" },
+  { title: "Taskenture",      desc: "A gamified task manager where completing tasks earns you badges and achievements. Built to make productivity feel more rewarding.",                                 stack: ["Laravel", "MySQL"],                    cat: "web", icon: "trophy",       image: "assets/projects/taskenture.webp",  live: null, code: "#" },
+  { title: "DNSC Merch Store",desc: "A web merch store for DNSC where students can browse and buy org shirts, esports jerseys, and uniforms sorted by institute.",                                  stack: ["Java"],                                cat: "web", icon: "shopping-bag", image: "assets/projects/dnsc-merch.webp",  live: null, code: null },
+  { title: "Gunshop System",  desc: "A Java desktop app for managing a gun shop — browse inventory, select items from a dropdown, and process purchases. Themed after Valorant weapons.",               stack: ["Java", "JFrame"],                      cat: "app", icon: "package",      image: "assets/projects/gunshop.webp",     live: null, code: null },
+  { title: "MediTrack",       desc: "A Flutter mobile app for tracking medication schedules — countdown timer for next dose, streak tracking, taken/missed logs, and analytics.",                    stack: ["Flutter", "Dart", "Firebase"],          cat: "app", icon: "pill",         image: "assets/projects/meditrack.webp",  live: null, code: null },
 ];
 
 const TIMELINE = [
-  { date: "2024 — Present", badge: "Work", title: "Freelance Web Developer", org: "Self-employed", text: "Building responsive websites and small web apps for local businesses and student organizations." },
-  { date: "2023 — 2024", badge: "Open source", title: "Open Source Contributor", org: "Various projects", text: "Contributed bug fixes and documentation to community React and JavaScript libraries." },
-  { date: "2022 — Present", badge: "Education", title: "BS Computer Science", org: "University · 3rd Year", text: "Coursework in data structures, algorithms, databases, and software engineering. Dean's lister." },
+  { date: "2024 — Present", badge: "Work", title: "Freelance Web Developer", org: "Self-employed · Davao del Norte", text: "Taking on web development projects for small local businesses and fellow students. Mostly word-of-mouth clients needing simple websites, basic systems, and landing pages." },
+  { date: "2024", badge: "Achievement", title: "Venture Pitching Participant", org: "Davao del Norte State College", text: "Presented a tech-based business concept in a school venture pitching event, combining software development skills with entrepreneurial thinking." },
+  { date: "2022 — Present", badge: "Education", title: "BS Information Technology", org: "Davao del Norte State College · 3rd Year", text: "Studying software development, databases, networking, and systems analysis. Dean's Lister — consistently making it to the list since first year." },
 ];
 
 const CERTS = [
-  { title: "Responsive Web Design", org: "freeCodeCamp", year: "2024", icon: "badge-check" },
-  { title: "JavaScript Algorithms & DS", org: "freeCodeCamp", year: "2024", icon: "award" },
-  { title: "Meta Front-End Developer", org: "Coursera", year: "2023", icon: "trophy" },
-  { title: "Hackathon Finalist", org: "University CS Society", year: "2023", icon: "medal" },
+  { title: "CCNA: Switching, Routing & Wireless Essentials", org: "Cisco Networking Academy · DNSC", year: "2025", icon: "network" },
+  { title: "CCNA: Introduction to Networks", org: "Cisco Networking Academy · DNSC", year: "2025", icon: "route" },
+  { title: "Getting Started with Cisco Packet Tracer", org: "Cisco Networking Academy · DNSC", year: "2025", icon: "cable" },
+  { title: "Data Analytics Essentials", org: "DICT–ITU DTC Initiative", year: "2026", icon: "bar-chart-3" },
+  { title: "Top 16 Finalist — PrintFlow", org: "Level App 3.0 · DNSC", year: "2026", icon: "trophy" },
+  { title: "Pitching Competition Participant", org: "Level App 3.0 · DNSC", year: "2026", icon: "medal" },
 ];
 
 /* ---------- Renderers ---------- */
@@ -156,28 +159,44 @@ function renderSkills() {
 }
 
 function renderProjects() {
-  document.getElementById("projectsGrid").innerHTML = PROJECTS.map(
-    (p) => `
-    <article class="project" data-cat="${p.cat}" data-reveal>
-      <div class="project-thumb">
-        <div class="ptn"></div>
-        <i data-lucide="${p.icon}"></i>
-        <div class="project-overlay">
-          <a href="#" aria-label="${p.title} live demo"><i data-lucide="external-link"></i> Live</a>
-          <a href="#" aria-label="${p.title} source code"><span class="brand-ico" data-brand="github"></span> Code</a>
+  const slides = PROJECTS.map((p, i) => {
+    // Live + source links are conditional: some projects are private (screenshots only).
+    const live = p.live
+      ? `<a class="cf-link" href="${p.live}" target="_blank" rel="noopener" aria-label="${p.title} live demo"><i data-lucide="external-link"></i> Live Demo</a>`
+      : "";
+    const code = p.code
+      ? `<a class="cf-link" href="${p.code}" target="_blank" rel="noopener" aria-label="${p.title} source code"><span class="brand-ico" data-brand="github"></span> GitHub</a>`
+      : `<span class="cf-link cf-private"><i data-lucide="image"></i> Screenshots only</span>`;
+    // Screenshot sits on top of the icon fallback; on a 404 it removes itself, revealing the icon.
+    const shot = p.image
+      ? `<img class="cf-shot" src="${p.image}" alt="${p.title} screenshot" loading="lazy" onerror="this.remove()">`
+      : "";
+    return `
+    <article class="cf-slide" data-cat="${p.cat}" data-index="${i}" aria-roledescription="slide" aria-label="${p.title}">
+      <div class="cf-card">
+        <div class="cf-media">
+          <div class="ptn"></div>
+          <span class="cf-ico"><i data-lucide="${p.icon}"></i></span>
+          ${shot}
+          <span class="cf-cat">${p.cat}</span>
+        </div>
+        <div class="cf-info">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="project-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
+          <div class="cf-links">${live}${code}</div>
         </div>
       </div>
-      <div class="project-body">
-        <h3>${p.title}</h3>
-        <p>${p.desc}</p>
-        <div class="project-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
-        <div class="project-links">
-          <a href="#" aria-label="${p.title} live demo"><i data-lucide="external-link"></i> Live Demo</a>
-          <a href="#" aria-label="${p.title} source code"><span class="brand-ico" data-brand="github"></span> GitHub</a>
-        </div>
-      </div>
-    </article>`
-  ).join("");
+    </article>`;
+  }).join("");
+
+  document.getElementById("projectsGrid").innerHTML = `
+    <div class="coverflow" id="coverflow" data-reveal tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects carousel">
+      <button class="cf-arrow cf-prev" id="cfPrev" type="button" aria-label="Previous project"><i data-lucide="chevron-left"></i></button>
+      <div class="cf-stage" id="cfStage">${slides}</div>
+      <button class="cf-arrow cf-next" id="cfNext" type="button" aria-label="Next project"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="cf-dots" id="cfDots" role="tablist" aria-label="Select project"></div>`;
 }
 
 function renderTimeline() {
@@ -345,45 +364,147 @@ function initScrollSpy() {
   map.forEach((_, sec) => io.observe(sec));
 }
 
-/* ---------- Project filtering (animated) ---------- */
-function initFilters() {
+/* ---------- Projects: 3D coverflow carousel (filter-aware) ---------- */
+function initProjectCarousel() {
+  const stage = document.getElementById("cfStage");
+  const dotsWrap = document.getElementById("cfDots");
   const filters = document.getElementById("projectFilters");
-  filters.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    filters.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    const f = btn.dataset.filter;
-    let shown = 0;
+  if (!stage) return;
 
-    document.querySelectorAll(".project").forEach((p) => {
-      const match = f === "all" || p.dataset.cat === f;
-      const hidden = p.classList.contains("is-hidden");
+  const allSlides = [...stage.querySelectorAll(".cf-slide")];
+  let visible = allSlides.slice();   // slides matching the active filter
+  let index = 0;                     // active position within `visible`
+  let timer = null;
 
-      if (match && hidden) {
-        if (REDUCE) { p.classList.remove("is-hidden"); }
-        else {
-          p.classList.remove("is-hidden", "filter-out");
-          p.style.animationDelay = `${shown * 45}ms`;
-          p.classList.add("filter-in");
-          p.addEventListener("animationend", () => {
-            p.classList.remove("filter-in");
-            p.style.animationDelay = "";
-          }, { once: true });
-        }
-      } else if (!match && !hidden) {
-        if (REDUCE) { p.classList.add("is-hidden"); }
-        else {
-          p.classList.add("filter-out");
-          p.addEventListener("animationend", () => {
-            p.classList.add("is-hidden");
-            p.classList.remove("filter-out");
-          }, { once: true });
-        }
-      }
-      if (match) shown++;
+  // Lay every slide out in 3D relative to the centered (active) one.
+  function layout() {
+    // Hide filtered-out slides entirely; show + position the rest.
+    allSlides.forEach((s) => { if (!visible.includes(s)) s.classList.add("cf-gone"); });
+
+    visible.forEach((slide, vi) => {
+      slide.classList.remove("cf-gone");
+      const pos = vi - index;             // signed distance from center
+      const abs = Math.abs(pos);
+      const sign = Math.sign(pos);
+      const onStage = abs <= 2;           // only the nearest 2 each side are visible
+
+      const gap = Math.min(stage.clientWidth * 0.34, 240);
+      const x = sign * (gap * Math.min(abs, 1) + Math.max(abs - 1, 0) * 40);
+      const z = -abs * 180;
+      const rotY = REDUCE ? 0 : (pos === 0 ? 0 : -sign * 34);
+      const scale = abs === 0 ? 1 : Math.max(0.62, 0.82 - (abs - 1) * 0.08);
+
+      slide.style.transform =
+        `translateX(${x.toFixed(1)}px) translateY(-50%) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
+      slide.style.opacity = onStage ? (pos === 0 ? "1" : "0.5") : "0";
+      slide.style.zIndex = String(50 - abs);
+      slide.style.pointerEvents = onStage ? "auto" : "none";
+      slide.classList.toggle("cf-active", pos === 0);
+      slide.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+      slide.tabIndex = pos === 0 ? 0 : -1;
     });
+
+    // Sync dots.
+    [...dotsWrap.children].forEach((d, i) => {
+      const on = i === index;
+      d.classList.toggle("is-active", on);
+      d.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function go(n) {
+    index = (n + visible.length) % visible.length;
+    layout();
+  }
+  const next = () => go(index + 1);
+  const prev = () => go(index - 1);
+
+  // Dots reflect the current (filtered) set.
+  function buildDots() {
+    dotsWrap.innerHTML = visible.map((_, i) =>
+      `<button class="cf-dot" type="button" role="tab" aria-label="Project ${i + 1}"></button>`
+    ).join("");
+    [...dotsWrap.children].forEach((d, i) =>
+      d.addEventListener("click", () => { go(i); restart(); })
+    );
+  }
+
+  function setFilter(f) {
+    visible = f === "all" ? allSlides.slice() : allSlides.filter((s) => s.dataset.cat === f);
+    if (!visible.length) visible = allSlides.slice();
+    index = 0;
+    buildDots();
+    layout();
+    restart();
+  }
+
+  const start = () => {};
+  const stop = () => {};
+  const restart = () => {};
+
+  // Arrows.
+  document.getElementById("cfPrev").addEventListener("click", () => { prev(); restart(); });
+  document.getElementById("cfNext").addEventListener("click", () => { next(); restart(); });
+
+  // Click a side card to bring it to the center.
+  visible.length && stage.addEventListener("click", (e) => {
+    const slide = e.target.closest(".cf-slide");
+    if (!slide || slide.classList.contains("cf-active")) return;
+    const vi = visible.indexOf(slide);
+    if (vi > -1) { go(vi); restart(); }
   });
+
+  // Keyboard nav when the carousel has focus.
+  document.getElementById("coverflow").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { prev(); restart(); }
+    else if (e.key === "ArrowRight") { next(); restart(); }
+  });
+
+  // Pause on hover / focus.
+  const cf = document.getElementById("coverflow");
+  cf.addEventListener("mouseenter", stop);
+  cf.addEventListener("mouseleave", start);
+  cf.addEventListener("focusin", stop);
+  cf.addEventListener("focusout", start);
+
+  // Drag / swipe with a little live follow for feedback.
+  let down = false, sx = 0, moved = 0;
+  cf.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".cf-arrow")) return;
+    down = true; sx = e.clientX; moved = 0; stop();
+    cf.setPointerCapture?.(e.pointerId);
+  });
+  cf.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    moved = e.clientX - sx;
+    stage.style.transform = `translateX(${(moved * 0.25).toFixed(1)}px)`;
+  });
+  const release = () => {
+    if (!down) return;
+    down = false;
+    stage.style.transform = "";
+    if (Math.abs(moved) > 60) { moved < 0 ? next() : prev(); }
+    restart();
+  };
+  cf.addEventListener("pointerup", release);
+  cf.addEventListener("pointercancel", release);
+
+  // Filter chips drive which slides are in play.
+  if (filters) {
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      filters.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      setFilter(btn.dataset.filter);
+    });
+  }
+
+  window.addEventListener("resize", layout, { passive: true });
+
+  buildDots();
+  layout();
+  start();
 }
 
 /* ---------- Scroll reveal (staggered, REPLAYS on every enter) ---------- */
@@ -450,10 +571,18 @@ function initTimelineLine() {
   window.addEventListener("resize", update, { passive: true });
 }
 
-/* ---------- Contact form validation ---------- */
+/* ---------- Contact form (validation + Formspree) ----------
+   Real submissions go to Formspree. To receive messages in your email:
+     1) Create a free form at https://formspree.io and copy its endpoint.
+     2) Paste it into FORMSPREE_ENDPOINT below (e.g. "https://formspree.io/f/abcdwxyz").
+   Until that's set, the form still validates + confirms, but does NOT send. */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_YOUR_ID";
+
 function initForm() {
   const form = document.getElementById("contactForm");
   const success = document.getElementById("formSuccess");
+  const errorBox = document.getElementById("formError");
+  const configured = FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("REPLACE_WITH_YOUR_ID");
 
   const setError = (name, msg) => {
     const field = form.querySelector(`[name="${name}"]`);
@@ -473,9 +602,10 @@ function initForm() {
     field.addEventListener("blur", () => setError(name, validators[name](field.value)));
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     success.setAttribute("hidden", "");
+    if (errorBox) errorBox.setAttribute("hidden", "");
     let firstInvalid = null;
     Object.keys(validators).forEach((name) => {
       const field = form.querySelector(`[name="${name}"]`);
@@ -490,14 +620,34 @@ function initForm() {
     if (firstInvalid) { firstInvalid.focus(); return; }
 
     const btn = document.getElementById("submitBtn");
+    const label = btn.querySelector(".btn-label");
     btn.disabled = true;
-    btn.querySelector(".btn-label").textContent = "Sending...";
-    setTimeout(() => {
+    label.textContent = "Sending...";
+
+    const finish = (ok) => {
       btn.disabled = false;
-      btn.querySelector(".btn-label").textContent = "Send message";
-      form.reset();
-      success.removeAttribute("hidden");
-    }, 900);
+      label.textContent = "Send message";
+      if (ok) { form.reset(); success.removeAttribute("hidden"); }
+      else if (errorBox) errorBox.removeAttribute("hidden");
+    };
+
+    // No endpoint configured yet → confirm locally so the page never looks broken.
+    if (!configured) {
+      console.warn("[contact] Set FORMSPREE_ENDPOINT in script.js to actually receive messages.");
+      setTimeout(() => finish(true), 700);
+      return;
+    }
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      finish(res.ok);
+    } catch {
+      finish(false);
+    }
   });
 }
 
@@ -521,7 +671,7 @@ function initScrollProgress() {
 /* ---------- Cursor spotlight (+ 3D tilt & icon parallax on project cards) ---------- */
 function initSpotlight() {
   if (!FINE_POINTER) return;
-  document.querySelectorAll(".project, .mini-card, .cert, .contact-item, .skill-group").forEach((card) => {
+  document.querySelectorAll(".cf-card, .mini-card, .cert, .contact-item, .skill-group").forEach((card) => {
     card.classList.add("spotlight");
     const tilt = card.classList.contains("project") && !REDUCE;
     const icon = tilt ? card.querySelector(".project-thumb svg, .project-thumb i") : null;
@@ -685,41 +835,126 @@ function initHero3D() {
   requestAnimationFrame(loop);
 }
 
-/* ---------- Navbar + smooth anchor navigation (reveals replay on arrival) ---------- */
-function initNavPageTransition() {
-  // Navbar / mobile-menu links → pulse + smooth scroll. The section's cards re-animate
-  // on their own (initReveal replays) as the section scrolls into view.
-  const navTo = (hash, link) => {
-    const target = document.querySelector(hash);
-    if (!target) return;
-    history.replaceState(null, "", hash);
-    if (link && !REDUCE) {
-      link.classList.add("nav-clicked");
-      setTimeout(() => link.classList.remove("nav-clicked"), 450);
+/* ---------- Cinematic slide transitions between sections ---------- */
+/* Each section has its OWN signature transition (PowerPoint-morph feel): clicking a
+   nav link / in-page anchor covers the screen with a per-section animation, jumps to
+   the target while hidden (showing the slide title), then reveals it. */
+const SECTION_SLIDES = {
+  home:           { num: "00", title: "Home",         variant: "iris" },
+  about:          { num: "01", title: "About",        variant: "panels" },
+  skills:         { num: "02", title: "Skills",       variant: "tiles" },
+  projects:       { num: "03", title: "Projects",     variant: "flip" },
+  experience:     { num: "04", title: "Experience",   variant: "blinds" },
+  certifications: { num: "05", title: "Achievements", variant: "zoom" },
+  contact:        { num: "06", title: "Contact",      variant: "diagonal" },
+};
+const SLIDE_COVER_MS = 900;   // time for the cover animation to fully hide the page
+const SLIDE_REVEAL_MS = 880;  // time for the reveal animation to clear the page
+
+function initSlideTransitions() {
+  // One reusable overlay, rebuilt per transition for the active variant.
+  const pt = document.createElement("div");
+  pt.className = "pt";
+  pt.id = "pageTransition";
+  pt.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pt);
+
+  let transitioning = false;
+
+  // Generate the layers each variant needs (tiles/blinds get staggered children).
+  const buildOverlay = (meta) => {
+    const v = meta.variant;
+    let inner = "";
+    if (v === "iris") {
+      inner = `<div class="pt-iris"></div>`;
+    } else if (v === "panels") {
+      inner = `<div class="pt-panel pt-panel-a"></div><div class="pt-panel pt-panel-b"></div>`;
+    } else if (v === "tiles") {
+      const cols = 6, rows = 4;
+      let t = "";
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++) t += `<span class="pt-tile" style="--i:${r + c}"></span>`;
+      inner = `<div class="pt-tiles" style="--cols:${cols};--rows:${rows}">${t}</div>`;
+    } else if (v === "flip") {
+      inner = `<div class="pt-flip-wrap"><div class="pt-card3d"></div></div>`;
+    } else if (v === "blinds") {
+      const n = 8;
+      let b = "";
+      for (let i = 0; i < n; i++) b += `<span class="pt-blind" style="--i:${i}"></span>`;
+      inner = `<div class="pt-blinds" style="--n:${n}">${b}</div>`;
+    } else if (v === "diagonal") {
+      inner = `<div class="pt-diagonal"></div>`;
+    } else {
+      inner = `<div class="pt-zoom"></div>`;
     }
-    scrollToTarget(target);
+    inner += `<div class="pt-label"><span class="pt-num">${meta.num}</span><span class="pt-title">${meta.title}</span></div>`;
+    pt.innerHTML = inner;
   };
 
-  document.querySelectorAll('#navLinks a[href^="#"], #mobileMenu a[href^="#"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const hash = a.getAttribute("href");
-      if (!hash || hash.length < 2) return;
-      e.preventDefault();
-      navTo(hash, a);
-    });
-  });
+  // Re-arm a section's scroll-reveal items so they animate in as the cover lifts.
+  const replayReveals = (section) => {
+    const items = section.querySelectorAll("[data-reveal]");
+    items.forEach((el) => el.classList.remove("revealed", "in-view"));
+    void section.offsetWidth; // force reflow → restart the keyframes
+    items.forEach((el) => el.classList.add("in-view"));
+  };
 
-  // Every other in-page anchor → plain smooth scroll (placeholder "#" links are no-ops).
+  const setActiveLink = (id) => {
+    document.querySelectorAll("#navLinks a").forEach((l) =>
+      l.classList.toggle("active", l.getAttribute("href") === "#" + id)
+    );
+    window.dispatchEvent(new CustomEvent("nav:active")); // glide the nav indicator
+  };
+
+  const play = (id, link) => {
+    const target = document.getElementById(id);
+    if (!target || transitioning) return;
+    const meta = SECTION_SLIDES[id];
+    // Unknown target (e.g. skip-link #main) → plain scroll, no overlay.
+    if (!meta) { scrollToTarget(target); history.replaceState(null, "", "#" + id); return; }
+
+    transitioning = true;
+    if (link) { link.classList.add("nav-clicked"); setTimeout(() => link.classList.remove("nav-clicked"), 450); }
+
+    buildOverlay(meta);
+    pt.dataset.variant = meta.variant;
+    pt.setAttribute("aria-hidden", "false");
+    pt.classList.remove("pt-reveal");
+    void pt.offsetWidth;
+    pt.classList.add("pt-active", "pt-cover");
+
+    // At full cover: jump to the section while hidden, then start the reveal.
+    setTimeout(() => {
+      scrollToTarget(target, { immediate: true });
+      setActiveLink(id);
+      replayReveals(target);
+      history.replaceState(null, "", "#" + id);
+      pt.classList.remove("pt-cover");
+      pt.classList.add("pt-reveal");
+    }, SLIDE_COVER_MS);
+
+    // Tear the overlay down once the reveal has cleared.
+    setTimeout(() => {
+      pt.classList.remove("pt-active", "pt-reveal");
+      pt.setAttribute("aria-hidden", "true");
+      pt.removeAttribute("data-variant");
+      pt.innerHTML = "";
+      transitioning = false;
+    }, SLIDE_COVER_MS + SLIDE_REVEAL_MS);
+  };
+
+  // Intercept every in-page anchor. Nav / mobile links also get the click pulse.
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    if (a.closest("#navLinks") || a.closest("#mobileMenu")) return;
     a.addEventListener("click", (e) => {
       const hash = a.getAttribute("href");
-      if (!hash || hash === "#") { e.preventDefault(); return; }
-      const target = document.querySelector(hash);
+      if (!hash || hash.length < 2) { if (hash === "#") e.preventDefault(); return; }
+      const id = hash.slice(1);
+      const target = document.getElementById(id);
       if (!target) return;
       e.preventDefault();
-      scrollToTarget(target);
-      history.replaceState(null, "", hash);
+      if (REDUCE) { scrollToTarget(target); history.replaceState(null, "", hash); return; }
+      const isNav = a.closest("#navLinks") || a.closest("#mobileMenu");
+      play(id, isNav ? a : null);
     });
   });
 }
@@ -878,90 +1113,41 @@ function initMarquee() {
   wrap.innerHTML = `<div class="marquee-track">${html}${html}</div>`; // 2 copies → -50% loops seamlessly
 }
 
-/* ---------- Intro: terminal boot sequence ---------- */
+/* ---------- Intro: AJJI signature reveal ---------- */
 function initIntro() {
   const intro = document.getElementById("intro");
   if (!intro) return;
   if (REDUCE) { intro.remove(); return; }
 
-  const body = intro.querySelector("#termBody");
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const pct = intro.querySelector("#introPct");
+  const fill = intro.querySelector(".intro-line-fill");
   let skipped = false;
 
-  const line = (html = "", cls = "") => {
-    const el = document.createElement("div");
-    el.className = "term-line" + (cls ? " " + cls : "");
-    el.innerHTML = html;
-    body.appendChild(el);
-    return el;
+  // Count 0 → 100 and fill the hairline in sync, inside the curtain's pre-roll.
+  // Letters rise first (CSS), so the count holds at 0 briefly before climbing.
+  const startMs = 600, durMs = 1700;
+  const t0 = performance.now();
+  const tick = (now) => {
+    if (skipped) return;
+    const p = Math.min(1, Math.max(0, (now - t0 - startMs) / durMs));
+    if (pct) pct.textContent = Math.round(p * 100);
+    if (fill) fill.style.transform = "scaleX(" + p + ")";
+    if (p < 1) requestAnimationFrame(tick);
   };
+  requestAnimationFrame(tick);
 
-  // Type text into a node one character at a time (instant once skipped).
-  async function type(el, text, speed) {
-    for (let i = 0; i < text.length && !skipped; i++) {
-      el.textContent += text[i];
-      await sleep(speed);
-    }
-    if (skipped) el.textContent = text;
-  }
-
-  async function run() {
-    // Typed command with a live caret.
-    const cmd = line('<span class="term-prompt">$</span> ');
-    const typed = document.createElement("span");
-    const caret = document.createElement("span");
-    caret.className = "term-caret";
-    cmd.append(typed, caret);
-    await type(typed, "npm run portfolio", 36);
-    caret.remove();
-    await sleep(skipped ? 0 : 220);
-
-    line("&nbsp;");
-    line('<span class="term-dim">&gt; cyrel.dev@2026 dev</span>');
-    line('<span class="term-muted">&gt; building modules…</span>');
-    await sleep(skipped ? 0 : 260);
-
-    // Modules report in one by one.
-    const mods = [["theme", "42ms"], ["projects", "88ms"], ["experience", "31ms"], ["skills", "57ms"]];
-    for (const [name, time] of mods) {
-      line('<span class="term-ok">✓</span> ' + name + '<span class="term-dim">  ·  ' + time + '</span>');
-      await sleep(skipped ? 0 : 135);
-    }
-    await sleep(skipped ? 0 : 120);
-
-    // Progress bar + live percentage.
-    line("&nbsp;");
-    const prog = line('<span class="term-bar-track"><span class="term-bar-fill"></span></span><span class="term-muted term-pct">0%</span>');
-    const fill = prog.querySelector(".term-bar-fill");
-    const pct = prog.querySelector(".term-pct");
-    await sleep(40);
-    fill.classList.add("is-full");
-    const dur = 800, t0 = performance.now();
-    await new Promise((res) => {
-      const tick = (now) => {
-        const p = skipped ? 1 : Math.min(1, (now - t0) / dur);
-        pct.textContent = Math.round(p * 100) + "%";
-        if (p < 1) requestAnimationFrame(tick); else res();
-      };
-      requestAnimationFrame(tick);
-    });
-    await sleep(skipped ? 0 : 160);
-
-    line("&nbsp;");
-    line('<span class="term-muted">ready in 2.41s</span>  <span class="term-dim">➜</span>  <span class="term-accent">http://cyrel.dev</span>');
-    line('<span class="term-prompt">$</span> <span class="term-muted">launch</span><span class="term-caret"></span>');
-  }
-
-  // The curtain runs on a baked CSS delay; JS types within that window and
-  // removes the node once the curtain has finished opening (safety net otherwise).
+  // The curtain runs on a baked CSS delay; remove the node once it finishes
+  // opening (with a safety-net timeout otherwise).
   const done = () => { if (intro.isConnected) intro.remove(); };
   intro.addEventListener("animationend", (e) => { if (e.animationName === "introBottom") done(); });
   setTimeout(done, 5200);
 
-  // Let visitors skip the boot with a click/tap or any key.
+  // Let visitors skip the intro with a click/tap or any key.
   const skip = () => {
     if (skipped) return;
     skipped = true;
+    if (pct) pct.textContent = 100;
+    if (fill) fill.style.transform = "scaleX(1)";
     document.documentElement.classList.add("intro-skip");
     intro.style.transition = "opacity 0.3s var(--ease)";
     intro.style.opacity = "0";
@@ -969,8 +1155,6 @@ function initIntro() {
   };
   intro.addEventListener("click", skip);
   window.addEventListener("keydown", skip, { once: true });
-
-  run();
 }
 
 /* ---------- Init ---------- */
@@ -985,7 +1169,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initNavbarScroll();
   initScrollSpy();
-  initFilters();
+  initProjectCarousel();
   initForm();
   initReveal();
   initTimelineLine();
@@ -1001,7 +1185,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountUp();
   initBackToTop();
   initNavIndicator();
-  initNavPageTransition();
+  initSlideTransitions();
   initTypewriter();
   initCursorGlow();
   initMarquee();
